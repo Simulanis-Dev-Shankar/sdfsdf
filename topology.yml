@@ -2,13 +2,13 @@ name: sdfsdf
 hosts:
   - name: web-chal
     base_box:
-      image: Test 15-12-2026
+      image: Ubuntu-Nginx-WebServer
       mgmt_user: ubuntu
     flavor: standard.small
     hidden: false
   - name: pwn-box
     base_box:
-      image: Test 15-12-2026
+      image: Ubuntu-Nginx-WebServer-v1.1
       mgmt_user: ubuntu
     flavor: standard.small
     hidden: false
