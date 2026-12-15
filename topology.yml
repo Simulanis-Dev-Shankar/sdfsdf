@@ -1,0 +1,38 @@
+name: sdfsdf
+hosts:
+  - name: web-chal
+    base_box:
+      image: Test 15-12-2026
+      mgmt_user: ubuntu
+    flavor: standard.small
+    hidden: false
+  - name: pwn-box
+    base_box:
+      image: Test 15-12-2026
+      mgmt_user: ubuntu
+    flavor: standard.small
+    hidden: false
+routers:
+  - name: gw-router
+    base_box:
+      image: Linux-Advanced-Router
+      mgmt_user: ubuntu
+    flavor: standard.small
+    hidden: false
+networks:
+  - name: ctf-arena
+    cidr: 10.10.1.0/24
+    accessible_by_user: true
+    hidden: false
+net_mappings:
+  - host: web-chal
+    network: ctf-arena
+    ip: 10.10.1.10
+  - host: pwn-box
+    network: ctf-arena
+    ip: 10.10.1.11
+router_mappings:
+  - router: gw-router
+    network: ctf-arena
+    ip: 10.10.1.1
+groups: []
